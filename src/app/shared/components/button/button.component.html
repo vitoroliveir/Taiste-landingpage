@@ -1,0 +1,11 @@
+<a
+  [class]="'btn btn--' + variant()"
+  [href]="href()"
+  [attr.target]="external() ? '_blank' : null"
+  [attr.rel]="external() ? 'noopener' : null"
+>
+  @if (icon(); as name) {
+    <app-icon [name]="name" />
+  }
+  {{ label() }}
+</a>

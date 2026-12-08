@@ -1,0 +1,24 @@
+<section class="section testimonials" id="depoimentos">
+  <div class="container">
+    <app-section-header
+      eyebrow="04 / Depoimentos"
+      title="Comentários de clientes"
+      description="Comentários recebidos pela Taiste. Os nomes exibidos são fictícios para preservar a identidade de quem enviou as mensagens."
+    />
+  </div>
+  <div class="marquee" role="region" aria-label="Comentários de clientes">
+    <ul class="marquee__track" [class.is-paused]="paused()">
+      @for (t of loop; track $index; let i = $index) {
+        <li class="card" [attr.aria-hidden]="i >= originalCount ? 'true' : null">
+          <div class="card__top">
+            <span class="card__avatar">{{ t.name.slice(0, 2) }}</span>
+            <cite>{{ t.name }}</cite>
+            <small>{{ t.product }}</small>
+          </div>
+          <blockquote>“{{ t.text }}”</blockquote>
+        </li>
+      }
+    </ul>
+  </div>
+
+</section>

@@ -1,0 +1,14 @@
+<section class="section" id="como-encomendar">
+  <div class="container">
+    <app-section-header eyebrow="03 / Encomenda" title="Como encomendar" />
+    <ol class="steps">
+      @for (s of steps; track s.number) {
+        <li>
+          <span class="steps__n">{{ s.number }}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.description }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

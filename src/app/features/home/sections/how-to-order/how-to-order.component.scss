@@ -1,0 +1,33 @@
+.steps {
+  list-style: none;
+  display: grid;
+  gap: 28px;
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px solid var(--c-line);
+    padding-top: 20px;
+  }
+  &__n {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--c-wine);
+  }
+  h3 {
+    font-size: 1.15rem;
+    color: var(--c-text);
+  }
+  p {
+    color: var(--c-muted);
+    font-size: 0.88rem;
+    max-width: 320px;
+  }
+}
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}

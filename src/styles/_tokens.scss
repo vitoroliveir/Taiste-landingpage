@@ -1,0 +1,27 @@
+:root {
+  /* Cores */
+  --c-wine: #7a3b3b;
+  --c-wine-dark: #5c2b2b;
+  --c-cream: #faf5f0;
+  --c-blush: #f3e4da;
+  --c-card: #fffaf6;
+  --c-dark: #35211e;
+  --c-white: #fff;
+  --c-line: #e7d4c8;
+  --c-text: #3b2825;
+  --c-muted: #7d6862;
+
+  /* Fontes */
+  --f-serif: 'Playfair Display', Georgia, serif;
+  --f-sans: 'DM Sans', system-ui, sans-serif;
+
+  /* Medidas */
+  --container: 1180px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --section-y: clamp(48px, 8vw, 96px);
+  --header-height: 64px;
+  --radius: 4px;
+
+  /* Largura das imagens de destaque (hero e cardápio): 300px no celular até 380px */
+  --media-width: clamp(260px, 30vw, 380px);
+}

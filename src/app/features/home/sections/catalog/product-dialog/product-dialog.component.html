@@ -1,0 +1,40 @@
+<dialog
+  #dialog
+  class="dialog"
+  aria-labelledby="product-dialog-title"
+  (close)="closed.emit()"
+  (click)="onDialogClick($event)"
+>
+  @if (product(); as p) {
+    <button type="button" class="dialog__close" aria-label="Fechar" (click)="close()">×</button>
+
+    <div class="dialog__panel">
+      <app-image-slider class="dialog__media" [slides]="p.images" />
+
+      <div class="dialog__body">
+        <p class="eyebrow eyebrow--line">Ingredientes · {{ p.label }}</p>
+        <h3 id="product-dialog-title" class="dialog__title">{{ p.title }}</h3>
+        <p class="dialog__desc">{{ p.description }}</p>
+
+        <ul class="dialog__tags">
+          @for (tag of p.tags; track tag) {
+            <li>{{ tag }}</li>
+          }
+        </ul>
+
+        <ol class="dialog__ingredients">
+          @for (item of p.ingredients; track item; let i = $index) {
+            <li>
+              <span>{{ i + 1 | number: '2.0-0' }}</span>
+              {{ item }}
+            </li>
+          }
+        </ol>
+
+        <p class="dialog__note"><strong>Alergias:</strong> {{ p.allergens }}</p>
+
+        <app-button label="Pedir pelo WhatsApp" [href]="orderLink()" icon="whatsapp" />
+      </div>
+    </div>
+  }
+</dialog>

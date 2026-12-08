@@ -1,0 +1,76 @@
+/* Largura do card = largura das imagens de destaque (--media-width em _tokens.scss). */
+.grid {
+  --card-width: min(100%, var(--media-width));
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), var(--card-width)));
+  justify-content: center;
+  gap: 32px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: clamp(16px, 2vw, 24px);
+  background: rgb(255 250 246 / 72%);
+  border: 1px solid rgb(231 212 200 / 70%);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgb(53 33 30 / 5%);
+
+  /* Moldura quadrada: mostra mais da foto (menos ampliação) sem reduzir a largura. */
+  app-image-slider {
+    --ratio: 1;
+    width: 100%;
+    margin-bottom: 8px;
+    border-radius: 8px;
+  }
+
+  small {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-wine);
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    color: var(--c-text);
+  }
+
+  &__desc {
+    margin-bottom: 8px;
+    font-size: 0.92rem;
+    color: var(--c-muted);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 12px;
+  }
+
+  &__more {
+    padding: 8px 4px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--c-wine);
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &::after {
+      content: ' +';
+    }
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}

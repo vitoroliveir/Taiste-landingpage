@@ -1,0 +1,98 @@
+.testimonials {
+  background: var(--c-blush) url('/assets/images/fundo.webp');
+  background-blend-mode: multiply;
+  background-size: 420px;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; }
+}
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+
+  &__track {
+    display: flex;
+    width: max-content;
+    animation: scroll 50s linear infinite;
+  }
+  &:hover &__track,
+  &:focus-within &__track,
+  &__track.is-paused {
+    animation-play-state: paused;
+  }
+}
+
+.card {
+  flex: 0 0 min(320px, 78vw);
+  margin-right: 16px;
+  background: var(--c-card);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+}
+blockquote {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  font-size: 0.95rem;
+  text-align: center;
+}
+cite {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+.card__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  small {
+    margin-left: auto;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-wine);
+  }
+}
+.card__avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c-blush);
+  color: var(--c-wine);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.pause {
+  margin-top: 16px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--c-wine);
+  background: transparent;
+  border: 1px solid var(--c-wine);
+  border-radius: var(--radius);
+  cursor: pointer;
+  &:hover {
+    background: var(--c-wine);
+    color: var(--c-white);
+  }
+}

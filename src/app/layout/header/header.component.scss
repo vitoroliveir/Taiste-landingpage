@@ -1,0 +1,104 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 20px rgb(53 33 30 / 4%);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--c-line);
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: var(--header-height);
+  }
+
+  &__logo img {
+    width: auto;
+    height: 40px;
+  }
+
+  &__burger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    border-radius: 6px;
+
+    span {
+      width: 22px;
+      height: 2px;
+      background: var(--c-wine);
+    }
+  }
+
+  /* Celular: menu que abre embaixo do header */
+  &__nav {
+    position: absolute;
+    top: var(--header-height);
+    inset-inline: 0;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px var(--gutter) 24px;
+    font-size: 0.9rem;
+    background: var(--c-white);
+    border-bottom: 1px solid var(--c-line);
+
+    &.is-open {
+      display: flex;
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+
+    a {
+      padding: 10px 0;
+    }
+  }
+}
+
+/* Computador: links no centro e botão à direita */
+@media (min-width: 900px) {
+  .header {
+    &__burger {
+      display: none;
+    }
+
+    &__nav {
+      position: static;
+      flex: 1;
+      flex-direction: row;
+      align-items: center;
+      display: flex;
+      padding: 0;
+      background: none;
+      border: 0;
+    }
+
+    &__links {
+      flex-direction: row;
+      gap: 32px;
+      width: auto;
+      margin-inline: auto;
+
+      a {
+        padding: 0;
+
+        &:hover {
+          color: var(--c-wine);
+        }
+      }
+    }
+  }
+}

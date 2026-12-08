@@ -1,0 +1,9 @@
+<header class="head" [class.head--center]="align() === 'center'">
+  @if (eyebrow()) {
+    <p class="eyebrow">{{ eyebrow() }}</p>
+  }
+  <h2 class="head__title">{{ title() }}</h2>
+  @if (description()) {
+    <p class="head__desc">{{ description() }}</p>
+  }
+</header>

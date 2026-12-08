@@ -1,0 +1,28 @@
+<figure class="media slider">
+  @for (s of slides(); track s.src; let i = $index) {
+    <img
+      [src]="s.src"
+      [alt]="s.alt"
+      [style.object-position]="s.position"
+      [class.is-active]="i === current()"
+      [attr.aria-hidden]="i !== current()"
+      [attr.loading]="i === 0 ? null : 'lazy'"
+      width="640"
+      height="480"
+    />
+  }
+
+  @if (slides().length > 1) {
+    <div class="slider__dots" role="group" aria-label="Escolher imagem">
+      @for (s of slides(); track s.src; let i = $index) {
+        <button
+          type="button"
+          [class.is-active]="i === current()"
+          [attr.aria-label]="'Mostrar imagem ' + (i + 1)"
+          [attr.aria-current]="i === current()"
+          (click)="go(i)"
+        ></button>
+      }
+    </div>
+  }
+</figure>

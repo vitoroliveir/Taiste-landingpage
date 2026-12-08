@@ -1,0 +1,29 @@
+<section class="section" id="cardapio">
+  <div class="container">
+    <app-section-header eyebrow="02 / Cardápio" title="Escolha seu doce" align="center" />
+
+    <ul class="grid">
+      @for (p of products; track p.title; let i = $index) {
+        <li class="card">
+          <app-image-slider [slides]="p.images" />
+          <small>0{{ i + 1 }} / {{ p.label }}</small>
+          <h3>{{ p.title }}</h3>
+          <p class="card__desc">{{ p.description }}</p>
+          <div class="card__actions">
+            <app-button
+              label="Pedir pelo WhatsApp"
+              [href]="orderLink(p.title)"
+              variant="outline"
+              icon="whatsapp"
+            />
+            <button type="button" class="card__more" (click)="selected.set(p)">
+              Ver ingredientes
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <app-product-dialog [product]="selected()" (closed)="selected.set(null)" />
+</section>

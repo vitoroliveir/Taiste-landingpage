@@ -1,0 +1,53 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+  white-space: nowrap;
+  &--primary {
+    background: var(--c-wine);
+    color: var(--c-white);
+    &:hover {
+      background: var(--c-wine-dark);
+    }
+  }
+  &--outline {
+    border-color: var(--c-wine);
+    color: var(--c-wine);
+    &:hover {
+      background: var(--c-wine);
+      color: var(--c-white);
+    }
+  }
+  &--light {
+    background: var(--c-white);
+    color: var(--c-wine);
+    &:hover {
+      background: var(--c-blush);
+    }
+  }
+  &--link {
+    color: var(--c-wine);
+    padding-inline: 8px;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  &--ghost {
+    border-color: rgba(255, 255, 255, 0.6);
+    color: var(--c-white);
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+  }
+}

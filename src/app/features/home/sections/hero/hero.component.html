@@ -1,0 +1,17 @@
+<section class="hero section" id="inicio">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <p class="eyebrow eyebrow--line">01 / Confeitaria vegana</p>
+      <h1>O lado doce <br /><em>do vegetal.</em></h1>
+      <p class="hero__lead">
+        Brownies, cookies e doces artesanais, veganos e feitos por encomenda, para os momentos que
+        merecem ser lembrados.
+      </p>
+      <div class="hero__actions">
+        <app-button label="Fazer encomenda →" [href]="orderLink" icon="whatsapp" />
+        <app-button label="Ver cardápio" href="#cardapio" variant="link" />
+      </div>
+    </div>
+    <app-image-slider [slides]="slides" />
+  </div>
+</section>

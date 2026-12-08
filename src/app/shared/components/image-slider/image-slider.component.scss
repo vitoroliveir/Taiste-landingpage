@@ -1,0 +1,51 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.slider {
+  height: 100%;
+
+  img {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+
+    &.is-active {
+      opacity: 1;
+    }
+  }
+
+  &__dots {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    display: flex;
+    gap: 8px;
+
+    button {
+      width: 22px;
+      height: 4px;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.6);
+      border: 0;
+      border-radius: 2px;
+      cursor: pointer;
+      transition:
+        background 0.3s,
+        width 0.3s;
+
+      &.is-active {
+        width: 34px;
+        background: var(--c-white);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider img {
+    transition: none;
+  }
+}

@@ -1,0 +1,32 @@
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+
+  &__title {
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+    color: var(--c-text);
+  }
+
+  &__desc {
+    max-width: 340px;
+    font-size: 0.85rem;
+    color: var(--c-muted);
+  }
+
+  /* Centralizado, com um pequeno traço decorativo embaixo do título */
+  &--center {
+    align-items: center;
+    text-align: center;
+
+    .head__title::after {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 2px;
+      margin: 14px auto 0;
+      background: var(--c-wine);
+    }
+  }
+}
